@@ -14,7 +14,6 @@ import {
 import {
   CalendarMonthOutlined,
   ChevronRight,
-  EmailOutlined,
   PersonOutlined,
   PlaceOutlined,
 } from "@mui/icons-material"
@@ -26,6 +25,7 @@ import getPageTitle from "@utils/getPageTitle"
 import { MainHeaderCardWithShadow } from "@components/Card"
 import { TriangleBorder } from "@components/FullScreenDesign"
 import { AnimatedLinkButton } from "@components/Button"
+import RegistrationPolicySignup from "@components/Mailchimp/RegistrationPolicySignup"
 
 // Hooks
 import useSiteConfig from "@hooks/useSiteConfig"
@@ -111,7 +111,12 @@ const IndexPage: React.FC<PageProps> = () => {
       </AnimatedLinkButton>
 
       {/* Main Content */}
-      <Grid container sx={{ padding: 2 }} spacing={3} alignItems="stretch">
+      <Grid
+        container
+        sx={{ padding: 2 }}
+        spacing={3}
+        alignItems="stretch"
+      >
         {/* First Card */}
         <Grid size={{ xs: 12, md: 4 }}>
           <MainHeaderCardWithShadow
@@ -177,21 +182,25 @@ const IndexPage: React.FC<PageProps> = () => {
           </MainHeaderCardWithShadow>
         </Grid>
 
+        {/* Third column: Contact Us at its own height, the mailing list
+            filling the rest. Last when the cards stack on narrow screens. */}
         <Grid size={{ xs: 12, md: 4 }}>
-          <MainHeaderCardWithShadow title="Contact Us" mainColor="tertiary">
-            <Stack sx={{ padding: 3 }} spacing={1} justifyContent="center">
-              <Typography variant="h6">
-                Questions about registration? Feel free to reach our team at
-              </Typography>
+          <Stack spacing={3} sx={{ height: 1 }}>
+            <MainHeaderCardWithShadow
+              title="Contact Us"
+              mainColor="tertiary"
+              sx={{ height: "auto" }}
+            >
+              <Stack sx={{ padding: 2 }} spacing={1} justifyContent="center">
+                <Typography variant="body1">
+                  Questions about registration? Feel free to reach our team at{" "}
+                  <a href="mailto:lyf@tacl.org">lyf@tacl.org</a>
+                </Typography>
+              </Stack>
+            </MainHeaderCardWithShadow>
 
-              <ListItem disablePadding>
-                <ListItemIcon>
-                  <EmailOutlined fontSize="large" />
-                </ListItemIcon>
-                <ListItemText primary="lyf@tacl.org" />
-              </ListItem>
-            </Stack>
-          </MainHeaderCardWithShadow>
+            <RegistrationPolicySignup sx={{ height: "auto", flexGrow: 1 }} />
+          </Stack>
         </Grid>
       </Grid>
     </Stack>

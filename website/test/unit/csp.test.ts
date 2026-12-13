@@ -57,6 +57,9 @@ describe("buildCspDirectives", () => {
     expect(directive(policy, "script-src")).toContain("https://js.stripe.com")
     expect(directive(policy, "script-src")).toContain("https://apis.google.com")
     expect(directive(policy, "script-src")).toContain("'unsafe-inline'")
+    expect(directive(policy, "script-src")).toContain(
+      "https://tacl.us7.list-manage.com"
+    )
     expect(directive(policy, "connect-src")).toContain(
       "https://firestore.googleapis.com"
     )

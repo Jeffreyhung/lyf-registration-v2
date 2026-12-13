@@ -12,14 +12,18 @@ export default function MainHeaderCardWithShadow({
   title,
   mainColor,
   children,
+  sx,
   ...props
 }: MainHeaderCardWithShadowProps) {
   const theme = useTheme()
 
   return (
-    <CardWithShadow shadowColor={mainColor} {...props} sx={{
-      height: 1,
-    }}>
+    <CardWithShadow
+      shadowColor={mainColor}
+      {...props}
+      // CardWithShadow spreads sx, so it must stay a plain object.
+      sx={{ height: 1, ...(sx as object) }}
+    >
       <CardHeader
         title={title}
         titleTypographyProps={{

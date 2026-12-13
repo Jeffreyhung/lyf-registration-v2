@@ -1,3 +1,4 @@
+import { MAILCHIMP_SIGNUP_HOST } from "./mailchimpSubscribe"
 import { SENTRY_DSN, sentrySecurityReportUri } from "./sentry"
 
 /**
@@ -37,7 +38,8 @@ export const buildCspDirectives = (): string[] => [
   // 'unsafe-inline': Gatsby bootstraps every page with inline scripts (chunk
   // mapping, page data) that a static host can't nonce or hash.
   // 'unsafe-eval': needed by a dependency in the admin bundle.
-  "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://apis.google.com https://js.stripe.com https://*.sentry.io https://www.googletagmanager.com https://www.google-analytics.com",
+  // Mailchimp: the mailing-list signup is JSONP (utils/mailchimpSubscribe).
+  `script-src 'self' 'unsafe-eval' 'unsafe-inline' ${MAILCHIMP_SIGNUP_HOST} https://apis.google.com https://js.stripe.com https://*.sentry.io https://www.googletagmanager.com https://www.google-analytics.com`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: https: blob:",
