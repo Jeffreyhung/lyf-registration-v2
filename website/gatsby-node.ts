@@ -10,7 +10,9 @@ import tsconfig from "./tsconfig.json"
 import type { GatsbyNode } from "gatsby"
 import { buildSecurityHeaders } from "./src/utils/csp"
 
-dotenv.config({ path: `.env` })
+// dotenv 17+ prints an "injected env" line on every load (once per Gatsby
+// worker), which Gatsby reports at error level; keep the build log clean.
+dotenv.config({ path: `.env`, quiet: true })
 
 const trimString = (str: string) => str.substring(0, str.length - 2)
 

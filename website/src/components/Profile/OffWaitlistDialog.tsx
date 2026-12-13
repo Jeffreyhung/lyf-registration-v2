@@ -12,8 +12,8 @@ import { LinkButton } from "@components/Button"
 import Sparkles from "@components/Sparkles"
 import usePrefersReducedMotion from "@hooks/usePrefersReducedMotion"
 
-// react-confetti-explosion brings react-jss along (~45 KB minified); it is
-// only needed the moment the dialog opens, so it loads on demand.
+// react-confetti-explosion is only needed the moment the dialog opens, so it
+// loads on demand.
 const ConfettiExplosion = React.lazy(() => import("react-confetti-explosion"))
 
 type OffWaitlistDialogProps = {
