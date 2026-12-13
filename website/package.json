@@ -54,7 +54,7 @@
     "html-to-image": "^1.11.11",
     "lyf-registration-schemas": "1.0.0",
     "react": "^18.2.0",
-    "react-confetti-explosion": "^2.1.2",
+    "react-confetti-explosion": "^3.0.3",
     "react-dnd": "^16.0.1",
     "react-dnd-html5-backend": "^16.0.1",
     "react-dom": "^18.2.0",
