@@ -9,8 +9,8 @@
  * jest's globalSetup, and src/registrationUtils/emailTemplates.ts reads the
  * result on first use. Mustache placeholders survive the compile untouched.
  *
- * `minify: true` matches what the runtime used to pass; mjml-core prints a
- * deprecation notice for it (the option moved to the CLI) but still honours it.
+ * mjml 5 renders asynchronously (`mjml2html` returns a promise), so this is
+ * async too. `minify: true` matches what the runtime used to pass.
  */
 const fs = require("fs");
 const path = require("path");
@@ -18,16 +18,16 @@ const path = require("path");
 const TEMPLATE_DIR = path.resolve(__dirname, "..", "src", "emailTemplates");
 
 /**
- * @returns {string[]} the .html files written
+ * @returns {Promise<string[]>} the .html files written
  */
-function compileEmailTemplates() {
+async function compileEmailTemplates() {
   // Required lazily so merely loading this module (jest globalSetup) is cheap.
   const mjml2html = require("mjml");
   const written = [];
   for (const file of fs.readdirSync(TEMPLATE_DIR)) {
     if (!file.endsWith(".mjml")) continue;
     const source = path.join(TEMPLATE_DIR, file);
-    const {html, errors} = mjml2html(fs.readFileSync(source, "utf8"), {
+    const {html, errors} = await mjml2html(fs.readFileSync(source, "utf8"), {
       minify: true,
       filePath: source,
     });
@@ -45,6 +45,13 @@ function compileEmailTemplates() {
 module.exports = {compileEmailTemplates, TEMPLATE_DIR};
 
 if (require.main === module) {
-  const written = compileEmailTemplates();
-  for (const file of written) console.log(`compiled ${path.relative(process.cwd(), file)}`);
+  compileEmailTemplates().then(
+    (written) => {
+      for (const file of written) console.log(`compiled ${path.relative(process.cwd(), file)}`);
+    },
+    (error) => {
+      console.error(error);
+      process.exit(1);
+    },
+  );
 }

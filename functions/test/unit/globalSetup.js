@@ -4,5 +4,5 @@
 const {compileEmailTemplates} = require("../../scripts/compileEmailTemplates");
 
 module.exports = async () => {
-  compileEmailTemplates();
+  await compileEmailTemplates();
 };
