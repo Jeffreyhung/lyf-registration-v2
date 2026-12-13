@@ -33,12 +33,12 @@ describe("cleanMailchimpMessage", () => {
     )
   })
 
-  it("drops markup", () => {
+  it("keeps only the text before any markup", () => {
     expect(
       cleanMailchimpMessage(
         'a@b.org is already subscribed. <a href="https://x">Click here</a>'
       )
-    ).toBe("a@b.org is already subscribed. Click here")
+    ).toBe("a@b.org is already subscribed.")
   })
 
   it("leaves a plain message alone", () => {

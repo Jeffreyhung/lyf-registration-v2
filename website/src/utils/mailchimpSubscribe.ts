@@ -48,13 +48,13 @@ export const buildMailchimpSubscribeUrl = (
 
 /**
  * Mailchimp's messages are written for its own form: errors start with the
- * index of the offending field ("0 - Please enter a value") and some carry
- * links ("... <a href=...>Click here to update your profile</a>"). Reduce
- * them to plain text.
+ * index of the offending field ("0 - Please enter a value") and some end with
+ * a link ("... <a href=...>Click here to update your profile</a>"). Keep the
+ * plain text before any markup; the result is only ever rendered as text.
  */
 export const cleanMailchimpMessage = (msg: string): string =>
   msg
-    .replace(/<[^>]*>/g, "")
+    .split("<")[0]
     .replace(/^\d+\s+-\s+/, "")
     .trim()
 
